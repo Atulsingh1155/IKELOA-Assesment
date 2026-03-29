@@ -1,0 +1,134 @@
+{
+  "name": "todo-hub-vscode",
+  "displayName": "TODO Hub",
+  "description": "A fast, maintainable TODO/FIXME workspace index with smart grouping and summaries.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "clean": "rimraf out",
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -w -p ./tsconfig.json",
+    "lint": "eslint src test --ext .ts",
+    "test": "npm run compile && mocha \"out/test/**/*.test.js\"",
+    "check": "npm run lint && npm run test"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "todoHub.refresh",
+        "title": "TODO Hub: Refresh Index"
+      },
+      {
+        "command": "todoHub.copySummary",
+        "title": "TODO Hub: Copy Markdown Summary"
+      },
+      {
+        "command": "todoHub.openItem",
+        "title": "TODO Hub: Open Item"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "todoHub",
+          "title": "TODO Hub",
+          "icon": "media/todo-hub.svg"
+        }
+      ]
+    },
+    "views": {
+      "todoHub": [
+        {
+          "id": "todoHub.view",
+          "name": "Workspace Tasks"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TODO Hub",
+      "properties": {
+        "todoHub.includeGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/*.{ts,tsx,js,jsx,py,go,java,cs,cpp,c,h,rs,php,rb,swift,kt,scala,md}"
+          ],
+          "description": "Glob patterns included during indexing."
+        },
+        "todoHub.excludeGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/{node_modules,dist,build,out,.next,.turbo,.git,coverage}/**"
+          ],
+          "description": "Glob patterns excluded during indexing."
+        },
+        "todoHub.maxFileSizeKB": {
+          "type": "number",
+          "default": 256,
+          "minimum": 16,
+          "maximum": 2048,
+          "description": "Skip files larger than this size during indexing."
+        },
+        "todoHub.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh index on file save/create/delete events."
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "todoHub.refresh",
+          "when": "view == todoHub.view",
+          "group": "navigation"
+        },
+        {
+          "command": "todoHub.copySummary",
+          "when": "view == todoHub.view",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "todoHub.openItem",
+          "when": "view == todoHub.view && viewItem == todoItem",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "keywords": [
+    "todo",
+    "fixme",
+    "productivity",
+    "comments",
+    "index"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.5.0",
+    "@types/vscode": "^1.110.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.2",
+    "@typescript-eslint/parser": "^8.57.2",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^8.57.0",
+    "mocha": "^11.7.5",
+    "rimraf": "^6.1.3",
+    "typescript": "^5.9.3"
+  }
+}
